@@ -4,6 +4,7 @@ import { Document, NodeIO } from '@gltf-transform/core'
 import { BufferGeometry, Color, Float32BufferAttribute, Matrix4, Vector3 } from 'three'
 import inputs from './model-inputs.json'
 import { structures } from '../src/anatomy'
+import { compress, modelIO } from './compress-model'
 
 const sha = (data: Uint8Array) => createHash('sha256').update(data).digest('hex')
 const raw = (path: string) =>
@@ -170,7 +171,7 @@ for (const { structure, positions, indices } of prepared) {
   )
   geometry.dispose()
 }
-const runtime = await io.writeBinary(doc)
+const runtime = await (await modelIO()).writeBinary(await compress(doc))
 await Bun.write('public/models/lymph-node.glb', runtime)
 const manifest = {
   dataset: 'HuBMAP Human Reference Atlas 3D Reference Object Library (male reference lymph node)',
