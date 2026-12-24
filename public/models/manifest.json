@@ -47,8 +47,8 @@
   },
   "runtime": {
     "file": "lymph-node.glb",
-    "bytes": 6116076,
-    "sha256": "1aca268d4ba5f3ab2054153decae09b5fe6ab33b8331c83146bb24c274a4a150"
+    "bytes": 1140104,
+    "sha256": "e53f37699d9b3b684b6f98930512841b446098b866d80a5ec3695303f7fe658f"
   },
   "structures": [
     {
